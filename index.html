@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soyewo Oluwasayofunmi Femi-Johnson| Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f172a; --card:#1e293b; --text:#e5e7eb; --muted:#94a3b8;
+      --brand:#38bdf8; --brand-2:#0ea5e9;
+      --shadow:0 8px 25px rgba(0,0,0,.25); --radius:14px;
+    }
+    html, body{margin:0;overflow-x:hidden;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{text-decoration:none;color:var(--brand)} a:hover{color:var(--brand-2)}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;width:100%;background:rgba(15,23,42,.95);z-index:1000}
+    .nav-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+    .brand{font-weight:700;color:var(--brand)}
+    .menu{display:flex;gap:20px}
+    .menu a{color:var(--text)} .menu a:hover{color:var(--brand)}
+    .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer}
+    .hamburger span{width:25px;height:3px;background:var(--text)}
+    /* Sidebar for small screens */
+    .sidebar{position:fixed;top:0;left:-100%;width:240px;height:100%;background:var(--card);padding:40px 20px;transition:.3s;z-index:1200}
+    .sidebar.active{left:0}
+    .sidebar a{display:block;margin:15px 0;color:var(--text)}
+    .close-btn{cursor:pointer;font-size:20px;margin-bottom:20px;display:block;color:var(--brand)}
+
+    /* HERO */
+    header{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:80px}
+    header img{width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:20px;border:3px solid var(--brand)}
+    h1{font-size:clamp(28px,5vw,48px);margin:10px 0}
+    .titles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+    .title{opacity:0;transform:translateY(10px);padding:6px 12px;border-radius:20px;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);color:#e0f2fe;font-size:14px}
+    .title.show{opacity:1;transform:translateY(0);transition:.6s ease}
+
+    section{padding:70px 18px;max-width:1100px;margin:auto}
+    h2{text-align:center;margin-bottom:25px;color:var(--brand)}
+
+    /* SKILLS */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+    .skill-card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{background:rgba(56,189,248,.15);color:#e0f2fe;border:1px solid rgba(56,189,248,.35);padding:6px 10px;border-radius:999px;font-size:12px}
+    .bar{height:8px;background:rgba(255,255,255,.08);border-radius:999px;margin-top:12px;overflow:hidden}
+    .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0%}
+
+    /* PROJECTS */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+    .card{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+    .card img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .6s ease}
+    .card:hover img{transform:scale(1.08)}
+    .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;background:rgba(0,0,0,.65);color:white;opacity:0;transition:.35s ease}
+    .card:hover .overlay{opacity:1}
+    .overlay h3{margin:6px 0 6px}
+    .overlay p{margin:0 0 10px;color:#dbeafe;font-size:14px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--brand);color:#06202b;font-weight:600}
+    .btn:hover{background:var(--brand-2);color:white}
+
+    /* GRID SECTIONS */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .exp-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .exp-card strong{display:block;margin-bottom:6px}
+    .muted{color:var(--muted);font-size:14px}
+
+    .grids{display:grid;grid-template-columns:1fr;gap: 20px;padding: 20px}
+    .exp-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .exp-card strong{display:block;margin-bottom:6px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* CONTACT */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+    }
+    .contact-item i {
+      font-size: 20px;
+      color: var(--brand);
+    }
+    .contact-item a {
+      color: var(--text);
+      font-size: 15px;
+    }
+    .contact-item a:hover { color: var(--brand-2); }
+
+    footer{text-align:center;padding:20px;color:var(--muted);margin-top:40px}
+
+    @media(max-width:768px){.menu{display:none}.hamburger{display:flex}}
+  </style>
+  <!-- FontAwesome for icons -->
+  <script src="https://kit.fontawesome.com/6dcf7d6c7a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">S. Oluwasayofunmi</div>
+      <div class="menu">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </div>
+      <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <span class="close-btn" onclick="toggleSidebar()">✖ Close</span>
+    <a href="#about" onclick="toggleSidebar()">About</a>
+    <a href="#skills" onclick="toggleSidebar()">Skills</a>
+    <a href="#projects" onclick="toggleSidebar()">Projects</a>
+    <a href="#writing" onclick="toggleSidebar()">Writing</a>
+    <a href="#experience" onclick="toggleSidebar()">Experience</a>
+    <a href="#contact" onclick="toggleSidebar()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <header>
+    <img src="Images/profile.jpg" alt="Profile Picture">
+    <h1>Soyewo Oluwasayofunmi Femi-Johnson</h1>
+    <div class="titles" id="titles"></div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m a creative <strong>frontend developer</strong>, <strong>writer</strong>, and <strong>virtual assistant</strong>. I build with HTML, CSS, JavaScript, and React; craft SEO-friendly content; and manage social media campaigns end-to-end, from content and graphics to analytics and community. My expertise includes content writing, creative writing, and technical writing. I am also a certified virtual assistant and social media manager, specializing in web & social media content creation and management. I also have a strong focus on frontend development, proficient in implementing designs using HTML, CSS, React JS and other web technologies. I execute tasks, designs and websites, I treat the brand or business like it's mine, I have bold ideas and never fail to share them and above all I trust the data and understand the numbers.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><strong>Tech Stack</strong>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">GitHub</span></div>
+        <div class="bar"><span style="width: 88%"></span></div>
+      </div>
+      <div class="skill-card"><strong>Content & SEO</strong>
+        <div class="tags"><span class="tag">Content Writing</span><span class="tag">Creative Writing</span><span class="tag">Technical Writing</span><span class="tag">SEO</span></div>
+        <div class="bar"><span style="width: 86%"></span></div>
+      </div>
+      <div class="skill-card"><strong>Social Media & VA</strong>
+        <div class="tags"><span class="tag">Graphic Design</span><span class="tag">Scheduling</span><span class="tag">Analytics</span><span class="tag">Community</span></div>
+        <div class="bar"><span style="width: 84%"></span></div>
+      </div>
+      <div class="skill-card"><strong>Tools</strong>
+        <div class="tags"><span class="tag">Google Workspace</span><span class="tag">Microsoft Office Suite; Excel, Word, PowerPoint</span><span class="tag">AI</span><span class="tag">Canva</span><span class="tag">Trello</span><span class="tag">Calendly</span><span class="tag">Buffer</span><span class="tag">Project Mgmt</span></div>
+        <div class="bar"><span style="width: 82%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2>Professional Experience</h2>
+    <div class="grids">
+      <div class="exp-card"><strong>Social Media Manager — FA Foods (2024)</strong>
+        <p> I created content, managed content calendars, scheduling and management across multiple platforms.</p>
+          <p>Planned, produced, and published short-form video content (Reels, Shorts, TikTok)</p>
+          <p>Wrote compelling captions, ad copy, and email campaigns</p>
+          <p>Monitored platform analytics and delivered regular performance reports</p>
+          <p>Managed and grew the brand's presence on preferred social media apps</p>
+          <p>Ran and optimised paid social campaigns where applicable</p>
+          <p>Stayed ahead of content trends and adapted strategy accordingly</p>
+          <p>Community management and interaction with the audience/customers</p>
+        </div>
+      <div class="exp-card"><strong>Virtual Assistant — X Dev Studios (2025)</strong>
+        <p>Assisted with administrative tasks, managed schedules, and supported project coordination.</p>
+        <p>Handled social media content and overall presence</p>
+        <p>Prepared analytics reports and managed community interactions and oversaw project executions</p>
+        <p>Handled customer inquiries and support</p>
+        <p>Served as a bridge between the staff and management</p>
+      </div>
+      <div class="exp-card"><strong>Content Writer & Social Media — Mintworx (2025)</strong>
+        <p>Produced articles and marketing copy, created visuals, scheduled posts, and ran analytics-driven campaigns on Twitter.</p>
+        <p>Managed websites and ensured content was up-to-date and engaging.</p>
+      </div>
+      <div class="exp-card"><strong>Frontend Developer Trainee — Nubiaville (2023–2024)</strong>
+        <p>Built and designed websites with content integration</p>
+          <p>Created SEO writeups, and managed projects.</p>
+          <p>Built websites using React</p>
+          <p>Collaborated with designers to create user-friendly interfaces</p>
+          <p>Participated in code reviews and contributed to team knowledge sharing</p>
+          <p>Shipped features and improvements, fixed bugs and implemented feedback</p>
+        </div>
+      <div class="exp-card"><strong>NYSC — Huawei (2025)</strong>
+        <p>Monitored fiber network alarms and performance.</p>
+        <p>Troubleshooting network faults and connectivity issues remotely.</p>
+        <p>Supported provisioning and activation of fiber services.</p>
+        <p>Analyzed network alerts and escalated issues when necessary.</p>
+        <p>Assisted field engineers during installations and maintenance.</p>
+        <p>Supported basic network configuration tasks.</p>
+        <p>Helped ensure network uptime and service quality.</p>
+</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Developer Projects</h2>
+    <div class="projects">
+      <article class="card"><img src="Images/tasktracker.jpg"><div class="overlay"><h3>Task Tracker App</h3><p>React app with tasks and reminders.</p><a class="btn" href="https://my-react-project-task-tracker.netlify.app/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/riqgallery.jpg"><div class="overlay"><h3>RiqGallery</h3><p>React gallery with smooth transitions.</p><a class="btn" href="https://riqgallery.netlify.app/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/carastores.jpg"><div class="overlay"><h3>Cara Stores</h3><p>E-commerce store UI.</p><a class="btn" href="https://carastoresng.netlify.app/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/monstercorps.jpg"><div class="overlay"><h3>Monster Corp</h3><p>Monster generator with JS.</p><a class="btn" href="https://mymonstercorp.netlify.app/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/expensetracker.jpg"><div class="overlay"><h3>Expense Manager</h3><p>Budget & expenses tracker.</p><a class="btn" href="https://expensemanager03.netlify.app/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/boibsc.jpg"><div class="overlay"><h3>BoiBSC</h3><p>Web3 landing page.</p><a class="btn" href="https://boibsc.netlify.app/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/rizzai.jpg"><div class="overlay"><h3>Rizz AI</h3><p>AI web3 landing page.</p><a class="btn" href="https://rizz-ai.xyz/" target="_blank">View Project</a></div></article>
+      <article class="card"><img src="Images/lilyai.jpg"><div class="overlay"><h3>Lily AI</h3><p>Landing with transitions.</p><a class="btn" href="https://lily-ai.netlify.app/" target="_blank">View Project</a></div></article>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <h2>Writing Portfolio</h2>
+    <div class="grid">
+      <div class="exp-card"><strong>Article</strong><p class="muted">Long-form web content</p><a href="https://drive.google.com/drive/folders/111-SWeWmZ_L861OjtpXipuhnOWujlFwm?usp=sharing" target="_blank">Read</a></div>
+      <div class="exp-card"><strong>Poetry Collection</strong><p class="muted">Creative writing</p><a href="https://drive.google.com/drive/folders/12vvgHEKl43hyhQfCAnN9assMb9WC9CYB?usp=drive_link" target="_blank">Read</a></div>
+    </div>
+  </section>
+
+  <!-- SSM -->
+  <section id="ssm">
+    <h2>Social Media Management</h2>
+    <div class="grids">
+      <div class="exp-card"><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSA7JEJtU55gNfbE6AtCYKPjmSAv6YttEWXKBAzXsNLjvw0fFVtfLUCRikYMdW3ew/pubhtml?gid=838149871&single=true" frameborder="0" width="100%" height="500"></iframe></div>
+      <div class="exp-card"><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQojqJA843PLkGXmEGTkHHDt2G-GBkCfifLl48HXHhfC7WI_qiP9c2EZjQa9AZ5JQ/pubhtml?gid=2053920395&single=true" frameborder="0" width="100%" height="500"></iframe></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Get in touch with me through the following:</p>
+    <div class="contact-list">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:femijohnson2003@gmail.com">Email</a>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-linkedin"></i>
+        <a href="https://www.linkedin.com/in/oluwasayofunmi-soyewo-7334553b9" target="_blank">LinkedIn</a>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-github"></i>
+        <a href="https://github.com/Asteriqq" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Soyewo Oluwasayofunmi</footer>
+
+  <script>
+    // Sidebar toggle
+    function toggleSidebar(){ 
+      document.getElementById("sidebar").classList.toggle("active"); 
+    }
+
+    // Job titles animation (all stay visible)
+    const jobTitles = ["Frontend Developer","Writer","Virtual Assistant","Social Media Manager"];
+    const titlesContainer = document.getElementById("titles");
+    let i=0;
+    function showTitles(){
+      if(i < jobTitles.length){
+        let span = document.createElement("span");
+        span.classList.add("title");
+        span.textContent = jobTitles[i];
+        titlesContainer.appendChild(span);
+        setTimeout(()=>span.classList.add("show"),100);
+        i++;
+        setTimeout(showTitles, 1000);
+      }
+    }
+    showTitles();
+
+    // Animate skill bars
+    const bars = document.querySelectorAll('.bar > span');
+    window.addEventListener('scroll', ()=>{
+      bars.forEach(bar=>{
+        const rect = bar.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){
+          const width = bar.getAttribute('style').match(/width:\s*([0-9]+)%/)[1];
+          bar.style.width = width+'%';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
